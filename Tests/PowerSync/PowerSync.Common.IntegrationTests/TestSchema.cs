@@ -4,7 +4,7 @@ using PowerSync.Common.DB.Schema;
 
 public class TestSchema
 {
-    public static Table Todos = new Table(new Dictionary<string, ColumnType>
+    public static Table Todos = new Table("todos", new Dictionary<string, ColumnType>
     {
         { "list_id", ColumnType.TEXT },
         { "created_at", ColumnType.TEXT },
@@ -18,7 +18,7 @@ public class TestSchema
         Indexes = new Dictionary<string, List<string>> { { "list", new List<string> { "list_id" } } }
     });
 
-    public static Table Lists = new Table(new Dictionary<string, ColumnType>
+    public static Table Lists = new Table("lists", new Dictionary<string, ColumnType>
     {
         { "created_at", ColumnType.TEXT },
         { "name", ColumnType.TEXT },

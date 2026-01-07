@@ -68,11 +68,11 @@ public class TableBuilder
     {
         var parsedColumns = new Dictionary<string, ColumnType>();
         var properties = type.GetProperties();
-
         bool foundPrimaryKey = false;
+
         foreach (var prop in properties)
         {
-            var isPrimaryKey = prop.GetCustomAttribute<PrimaryKeyAttribute>() != null;
+            bool isPrimaryKey = prop.GetCustomAttribute<PrimaryKeyAttribute>() != null;
             if (isPrimaryKey)
             {
                 if (foundPrimaryKey)
@@ -80,7 +80,6 @@ public class TableBuilder
                     throw new Exception("Multiple primary keys found.");
                 }
                 foundPrimaryKey = true;
-                parsedColumns.Add("id", ColumnType.TEXT);
                 continue;
             }
 
@@ -89,7 +88,7 @@ public class TableBuilder
 
             string internalFieldName = columnAttr.InternalFieldName;
             // TODO figure out what field names need to be restricted
-            if (internalFieldName == "id" || internalFieldName == "_id")
+            if (internalFieldName == "id")
             {
                 throw new Exception("Cannot manually specify 'id' field, use PrimaryKey attribute instead.");
             }
@@ -114,7 +113,7 @@ public class TableBuilder
 
     public Table Build()
     {
-        return new Table(Columns, Options);
+        return new Table(Name, Columns, Options);
     }
 }
 

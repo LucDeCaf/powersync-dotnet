@@ -5,6 +5,7 @@ namespace PowersyncDotnetTodoList.Models;
 class AppSchema
 {
     public static Table Todos = new Table(
+        "todos",
         new Dictionary<string, ColumnType>
         {
             { "list_id", ColumnType.TEXT },
@@ -28,6 +29,7 @@ class AppSchema
     );
 
     public static Table Lists = new Table(
+        "lists",
         new Dictionary<string, ColumnType>
         {
             { "created_at", ColumnType.TEXT },

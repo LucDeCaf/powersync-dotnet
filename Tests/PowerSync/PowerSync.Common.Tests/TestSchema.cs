@@ -16,12 +16,12 @@ public class TestSchema
             { "description", ColumnType.TEXT },
         };
 
-    public static readonly Table Assets = new Table(AssetsColumns, new TableOptions
+    public static readonly Table Assets = new Table("assets", AssetsColumns, new TableOptions
     {
         Indexes = new Dictionary<string, List<string>> { { "makemodel", new List<string> { "make", "model" } } },
     });
 
-    public static readonly Table Customers = new Table(new Dictionary<string, ColumnType>
+    public static readonly Table Customers = new Table("customers", new Dictionary<string, ColumnType>
         {
             { "name", ColumnType.TEXT },
             { "email", ColumnType.TEXT }
@@ -35,7 +35,7 @@ public class TestSchema
 
     public static Schema GetSchemaWithCustomAssetOptions(TableOptions? assetOptions = null)
     {
-        var customAssets = new Table(AssetsColumns, assetOptions);
+        var customAssets = new Table("assets", AssetsColumns, assetOptions);
 
         return new Schema(new Dictionary<string, Table>
         {

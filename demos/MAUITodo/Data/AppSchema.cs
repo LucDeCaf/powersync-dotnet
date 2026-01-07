@@ -2,7 +2,7 @@ using PowerSync.Common.DB.Schema;
 
 class AppSchema
 {
-    public static Table Todos = new Table(new Dictionary<string, ColumnType>
+    public static Table Todos = new Table("todos", new Dictionary<string, ColumnType>
     {
         { "list_id", ColumnType.TEXT },
         { "created_at", ColumnType.TEXT },
@@ -16,7 +16,7 @@ class AppSchema
         Indexes = new Dictionary<string, List<string>> { { "list", new List<string> { "list_id" } } }
     });
 
-    public static Table Lists = new Table(new Dictionary<string, ColumnType>
+    public static Table Lists = new Table("lists", new Dictionary<string, ColumnType>
     {
         { "created_at", ColumnType.TEXT },
         { "name", ColumnType.TEXT },

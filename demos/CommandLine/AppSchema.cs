@@ -4,63 +4,49 @@ using PowerSync.Common.DB.Schema;
 using PowerSync.Common.DB.Schema.Attributes;
 
 [Table("todos")]
-public class Todo(
-    string id,
-    string listId,
-    string createdAt,
-    string completedAt,
-    string description,
-    string createdBy,
-    string completedBy,
-    bool completed
-)
+public class Todo
 {
     [PrimaryKey]
-    string id = id;
+    string TodoId;
 
     [Column("list_id")]
     [Indexed("list_idx")]
-    string ListId = listId;
+    string ListId;
 
     [Column("created_at")]
-    string CreatedAt = createdAt;
+    string CreatedAt;
 
     [Column("completed_at")]
-    string CompletedAt = completedAt;
+    string CompletedAt;
 
     [Column("description")]
-    string Description = description;
+    string Description;
 
     [Column("created_by")]
-    string CreatedBy = createdBy;
+    string CreatedBy;
 
     [Column("completed_by")]
-    string CompletedBy = completedBy;
+    string CompletedBy;
 
     [Column("completed")]
-    bool Completed = completed;
+    bool Completed;
 }
 
 [Table("lists")]
-class List(
-    string id,
-    string createdAt,
-    string name,
-    string ownerId
-)
+public class List
 {
     [PrimaryKey]
-    string id = id;
+    string ListId;
 
     [Column("created_at")]
-    string CreatedAt = createdAt;
+    string CreatedAt;
 
     [Column("name")]
-    string Name = name;
+    string Name;
 
     [Column("owner_id")]
     [Indexed("owner_idx")]
-    string OwnerId = ownerId;
+    string OwnerId;
 }
 
 class AppSchema

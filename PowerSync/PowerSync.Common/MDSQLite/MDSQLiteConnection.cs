@@ -1,12 +1,14 @@
 namespace PowerSync.Common.MDSQLite;
 
 using System.Threading.Tasks;
+using System.Reflection;
 
 using Microsoft.Data.Sqlite;
 
 using Newtonsoft.Json;
 
 using PowerSync.Common.DB;
+using PowerSync.Common.DB.Schema.Attributes;
 using PowerSync.Common.Utils;
 
 using SQLitePCL;
@@ -113,6 +115,27 @@ public class MDSQLiteConnection : EventStream<DBAdapterEvent>, ILockContext
         }
     }
 
+    private void MapColumns(Type table, Dictionary<string, object> row)
+    {
+        var properties = table.GetProperties();
+        foreach (var prop in properties)
+        {
+            var isPrimaryKey = Attribute.IsDefined(prop, typeof(PrimaryKeyAttribute));
+
+            var columnAttr = prop.GetCustomAttribute<ColumnAttribute>();
+            if (!isPrimaryKey && columnAttr == null)
+                continue;
+
+            var internalName = isPrimaryKey ? "id" : columnAttr.InternalFieldName;
+            var publicName = prop.Name;
+
+            // Replace internal field name with whatever the user defined as the property name
+            var v = row[internalName];
+            row.Remove(internalName);
+            row.Add(publicName, v);
+        }
+    }
+
     public async Task<NonQueryResult> Execute(string query, object?[]? parameters = null)
     {
         using var command = Db.CreateCommand();
@@ -167,6 +190,13 @@ public class MDSQLiteConnection : EventStream<DBAdapterEvent>, ILockContext
         {
             if (row != null)
             {
+                // Check for Attribute syntax
+                if (Attribute.IsDefined(typeof(T), typeof(TableAttribute)))
+                {
+                    // Map queried columns to T's property names, eg. row.id => Todo.TodoId
+                    MapColumns(typeof(T), row);
+                }
+
                 // Serialize the row to JSON and then deserialize it into type T.
                 string json = JsonConvert.SerializeObject(row);
                 T item = JsonConvert.DeserializeObject<T>(json)!;
@@ -192,6 +222,12 @@ public class MDSQLiteConnection : EventStream<DBAdapterEvent>, ILockContext
         if (firstRow == null)
         {
             return default;
+        }
+
+        if (Attribute.IsDefined(typeof(T), typeof(TableAttribute)))
+        {
+            // Map queried columns to T's property names, eg. firstRow.id => Todo.TodoId
+            MapColumns(typeof(T), firstRow);
         }
 
         string json = JsonConvert.SerializeObject(firstRow);
