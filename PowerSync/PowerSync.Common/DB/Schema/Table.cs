@@ -20,7 +20,7 @@ public class TableOptions(
 
     public bool InsertOnly { get; set; } = insertOnly ?? false;
 
-    public string? ViewName { get; } = viewName;
+    public string? ViewName { get; set; } = viewName;
 
     /// <summary>
     /// Whether to add a hidden `_metadata` column that will be enabled for updates to attach custom
@@ -64,16 +64,16 @@ public class Table
 {
     public static readonly Regex InvalidSQLCharacters = new Regex(@"[""'%,.#\s\[\]]", RegexOptions.Compiled);
 
-
     protected TableOptions Options { get; init; } = null!;
 
+    public readonly string Name;
     public Dictionary<string, ColumnType> Columns;
     public Dictionary<string, List<string>> Indexes;
 
     private readonly List<Column> ConvertedColumns;
     private readonly List<Index> ConvertedIndexes;
 
-    public Table(Dictionary<string, ColumnType> columns, TableOptions? options = null)
+    public Table(string name, Dictionary<string, ColumnType> columns, TableOptions? options = null)
     {
         ConvertedColumns = [.. columns.Select(kv => new Column(new ColumnOptions(kv.Key, kv.Value)))];
 
@@ -95,6 +95,7 @@ public class Table
 
         Options = options ?? new TableOptions();
 
+        Name = name;
         Columns = columns;
         Indexes = Options?.Indexes ?? [];
     }
@@ -185,3 +186,4 @@ public class Table
         return JsonConvert.SerializeObject(jsonObject);
     }
 }
+

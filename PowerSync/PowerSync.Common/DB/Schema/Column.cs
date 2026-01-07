@@ -23,6 +23,15 @@ public class Column(ColumnOptions options)
 
     public ColumnType Type { get; set; } = options.Type ?? ColumnType.TEXT;
 
+    public static ColumnType ConvertType(Type type)
+    {
+        if (type == typeof(string)) return ColumnType.TEXT;
+        if (type == typeof(int) || type == typeof(bool)) return ColumnType.INTEGER;
+        if (type == typeof(double) || type == typeof(float)) return ColumnType.REAL;
+
+        throw new ArgumentException($"Unsupported type: {type.Name}");
+    }
+
     public string ToJSON()
     {
         return JsonConvert.SerializeObject(new
@@ -32,3 +41,4 @@ public class Column(ColumnOptions options)
         });
     }
 }
+

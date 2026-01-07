@@ -1,11 +1,27 @@
 namespace PowerSync.Common.DB.Schema;
 
+using System.Collections;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-public class Schema(Dictionary<string, Table> tables)
+public class Schema : IEnumerable
 {
-    private readonly Dictionary<string, Table> Tables = tables;
+    private Dictionary<string, Table> Tables;
+
+    public Schema()
+    {
+        Tables = new();
+    }
+
+    public Schema(Dictionary<string, Table> tables)
+    {
+        Tables = tables;
+    }
+
+    public void Add(Table table)
+    {
+        Tables[table.Name] = table;
+    }
 
     public void Validate()
     {
@@ -38,4 +54,6 @@ public class Schema(Dictionary<string, Table> tables)
 
         return JsonConvert.SerializeObject(jsonObject);
     }
+
+    public IEnumerator GetEnumerator() => Tables.GetEnumerator();
 }
